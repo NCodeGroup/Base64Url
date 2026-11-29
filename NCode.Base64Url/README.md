@@ -1,11 +1,14 @@
 # NCode.Base64Url
 
+> [!WARNING]
+> NCode.Base64Url is deprecated. Use `System.Buffers.Text.Base64Url`, built into the current LTS and provided by the `Microsoft.Bcl.Memory` package on older frameworks, and NCode.Buffers for `ReadOnlySequence<T>` and `IBufferWriter<T>`. The [migration guide](https://github.com/NCodeGroup/Base64Url/blob/main/docs/migration.md) maps every method. Every published version stays on nuget.org and works as it does, but no version gets fixes.
+
 A high-performance .NET library for encoding and decoding **base64url** data as defined in [RFC 4648 Section 5](https://datatracker.ietf.org/doc/html/rfc4648#section-5). Built with modern memory-efficient APIs including [Span\<T\>](https://learn.microsoft.com/en-us/dotnet/standard/memory-and-spans/), [ReadOnlySequence\<T\>](https://learn.microsoft.com/en-us/dotnet/api/system.buffers.readonlysequence-1), and [IBufferWriter\<T\>](https://learn.microsoft.com/en-us/dotnet/standard/io/buffers).
 
 ## Features
 
 - **URL-Safe Encoding** — Uses `-` and `_` instead of `+` and `/`, making encoded data safe for URLs, filenames, and identifiers
-- **No Padding** — Omits trailing `=` padding characters (decoder accepts both padded and unpadded input)
+- **No Padding** — Omits trailing `=` padding characters; the decoder rejects `=` padding and whitespace ([#39](https://github.com/NCodeGroup/Base64Url/issues/39))
 - **Zero-Allocation Options** — `TryEncode`/`TryDecode` methods write directly to caller-provided buffers
 - **Streaming Support** — Full support for `ReadOnlySequence<T>` for processing fragmented/pipelined data
 - **Buffer Writer Integration** — Direct output to `IBufferWriter<T>` for high-throughput scenarios
