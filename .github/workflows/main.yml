@@ -25,20 +25,21 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
+          # Nerdbank.GitVersioning computes the version from the history and fails on a shallow clone.
+          fetch-depth: 0
           persist-credentials: false
       - name: Setup .NET
         uses: actions/setup-dotnet@v6.1.0
         with:
           dotnet-version: 10.0.x
-      - name: Extract version from tag
-        uses: dhkatz/get-version-action@9166b8a614609209809cdef096d62b39287139cb # v3.0.0
-        id: extract_version
       - name: Restore dependencies
         run: dotnet restore
+      # version.json sets the version through Nerdbank.GitVersioning, which ignores a Version property; PublicRelease
+      # drops the -g<commit> suffix on a release's tagged commit (the template's ADR-0138).
       - name: Build
-        run: dotnet build --no-restore --configuration ${BUILD_CONFIGURATION} /p:Version="${BUILD_VERSION}"
+        run: dotnet build --no-restore --configuration ${BUILD_CONFIGURATION} -p:PublicRelease=${PUBLIC_RELEASE}
         env:
-          BUILD_VERSION: ${{ steps.extract_version.outputs.is-semver == 'true' && steps.extract_version.outputs.version-without-v || '0.0.0' }}
+          PUBLIC_RELEASE: ${{ github.event_name == 'release' }}
       - name: Upload artifacts
         uses: actions/upload-artifact@v7
         with:
@@ -58,6 +59,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
+          # Nerdbank.GitVersioning computes the version from the history and fails on a shallow clone.
+          fetch-depth: 0
           persist-credentials: false
       - name: Download artifacts
         uses: actions/download-artifact@v8
@@ -88,6 +91,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
+          # Nerdbank.GitVersioning computes the version from the history and fails on a shallow clone.
+          fetch-depth: 0
           persist-credentials: false
       - name: Download artifacts
         uses: actions/download-artifact@v8

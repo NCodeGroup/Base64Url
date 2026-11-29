@@ -5,8 +5,8 @@
   <Import Project="$(MSBuildThisFileDirectory)build/ProjectTemplate.props" />
 
   <PropertyGroup>
-
-    <DocumentationFile Condition="'$(DocumentationFile)' == ''">bin\$(Configuration)\$(TargetFramework)\$(MSBuildProjectName).xml</DocumentationFile>
-
+    <!-- Each pack is validated against the last published package (the template's ADR-0147).
+         build/Update-Baseline.ps1, which raise-baseline.yml runs after a release, raises it. -->
+    <PackageValidationBaselineVersion>2.0.1</PackageValidationBaselineVersion>
   </PropertyGroup>
 </Project>

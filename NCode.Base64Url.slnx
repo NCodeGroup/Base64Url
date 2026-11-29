@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="NCode.Base64Url.Tests/NCode.Base64Url.Tests.csproj" />
+  <Project Path="NCode.Base64Url/NCode.Base64Url.csproj" />
+</Solution>
