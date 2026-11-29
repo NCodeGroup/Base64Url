@@ -18,18 +18,17 @@ Include:
 ## What to Expect
 
 - An acknowledgement of the report within 14 days, then whether it is confirmed.
-- A fix developed in private and released as soon as it is ready, with an entry under `### Security` in the changelog.
-- Disclosure coordinated with you: the security advisory is published once the fix is released. Keep the details private until then.
+- No fix: no version gets fixes, as Supported Versions says. A confirmed vulnerability is described in a security advisory, with how to avoid it, usually by migrating.
+- Disclosure coordinated with you: the security advisory is published once it says how to avoid the vulnerability. Keep the details private until then.
 - Credit for the report in the advisory, unless you'd rather not be named.
 
 ## Supported Versions
 
-Fixes ship as a patch of the latest minor version of the current major version. Before 1.0.0, only the latest release gets fixes.
+No version gets fixes: NCode.Base64Url is retired ([ADR-1000](docs/decisions/1000-ncode-base64url-is-retired-in-favor-of-the-bcls-base64url.md)), and no further release is planned. Migrate to `System.Buffers.Text.Base64Url`, as [docs/migration.md](docs/migration.md) says.
 
 | Version | Fixes |
 | --- | --- |
-| The latest minor of the current major, such as 2.3.x while 2.3 is the newest minor | Yes |
-| Every older version | No |
+| Every version | No |
 
 ## Verify a Package
 
