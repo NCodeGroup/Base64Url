@@ -1,0 +1,8 @@
+{
+  "$schema": "https://raw.githubusercontent.com/dotnet/Nerdbank.GitVersioning/main/src/NerdBank.GitVersioning/version.schema.json",
+  "version": "2.0.2",
+  "assemblyVersion": { "version": "2.0.1", "precision": "build" },
+  "nuGetPackageVersion": { "semVer": 2 },
+  "publicReleaseRefSpec": ["^refs/tags/v\\d+\\.\\d+\\.\\d+"],
+  "cloudBuild": { "setVersionVariables": false }
+}
