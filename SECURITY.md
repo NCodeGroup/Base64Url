@@ -4,7 +4,7 @@
 
 Report a vulnerability in NCode.Base64Url privately. Never put it in a public issue, pull request or discussion: that tells attackers about it before users know how to avoid it.
 
-On the repository's **Security** tab, choose **Report a vulnerability**. The report reaches the maintainers only, and it is discussed in a private security advisory until the advisory is published. If the tab has no such button, open an issue that asks for a private contact, and leave out every detail of the vulnerability.
+On the repository's **Security** tab, choose **Report a vulnerability**. The report reaches the maintainers only, and it is discussed in a private security advisory until the advisory is published. If the tab has no such button, as an archived repository may not, choose **Report a vulnerability** on the [Security tab of NCodeGroup/Buffers](https://github.com/NCodeGroup/Buffers/security) instead, which the same maintainers watch, and name NCode.Base64Url in the report.
 
 [//]: # "Maintainers: the button appears once private vulnerability reporting is turned on in the repository's security settings."
 
