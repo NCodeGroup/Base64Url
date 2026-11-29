@@ -61,3 +61,36 @@ NCode.Buffers'.
   secrets.
 - Decoding uses `BinaryTextFormat.Base64UrlStrict` because, like NCode.Base64Url, it rejects `=` padding and whitespace;
   `BinaryTextFormat.Base64Url` accepts both, as the BCL does.
+
+## Behavior Differences
+
+Both encoders write identical text for every input length from 0 to 2,048 bytes, and each decoder decodes the other's
+output; they differ only on unusual input.
+
+| Input | NCode.Base64Url | BCL `Base64Url` | NCode.Buffers `Base64UrlStrict` |
+| --- | --- | --- | --- |
+| `SGVsbG8=` (padded) | throws | accepts | throws |
+| Whitespace or line breaks | throws | skips them | throws |
+| `SGVsbG9` (unused low bits not zero) | **accepts**, as the same bytes as `SGVsbG8` | throws | throws |
+| A length that leaves one character over, a character outside the alphabet, or `+` or `/` | throws | throws | throws |
+
+- Padded text and whitespace, which NCode.Base64Url rejects with `FormatException` (despite its XML documentation,
+  [#39](https://github.com/NCodeGroup/Base64Url/issues/39)), decode with the BCL; code that must keep rejecting them
+  uses `Base64UrlStrict` or the canonical check below.
+- Text with non-zero unused bits, which NCode.Base64Url decodes as the same bytes as the canonical text, throws
+  `FormatException` with the BCL and `Base64UrlStrict`; text NCode.Base64Url encoded never has them, so only text from
+  elsewhere is affected. That matters wherever the encoded text acts as an identity, such as a cache key, a comparison
+  or a signature, where JOSE ([RFC 7515 section 2](https://www.rfc-editor.org/rfc/rfc7515#section-2)) requires exactly
+  one spelling.
+- The last row throws `FormatException` everywhere, as before.
+
+### Canonical Text
+
+The BCL's `Base64Url.IsValid` accepts `=` padding and the whitespace the BCL skips (space, tab, CR and LF) and rejects
+everything else the strict format rejects, so this check accepts only canonical unpadded text, on every framework the
+BCL class supports:
+
+```csharp
+static bool IsCanonicalBase64Url(ReadOnlySpan<char> text) =>
+    text.IndexOfAny("= \t\r\n".AsSpan()) < 0 && Base64Url.IsValid(text);
+```
