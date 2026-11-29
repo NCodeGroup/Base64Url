@@ -18,4 +18,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Package versions come from `version.json` through Nerdbank.GitVersioning, which keeps the 2.x assemblies' AssemblyVersion at 2.0.1.0, the published 2.0.1's, until the next major version sets it back to the major's, and each pack is validated against the published 2.0.1 package ([#29](https://github.com/NCodeGroup/Base64Url/issues/29)).
 - The package has its own readme, and its description and tags reach nuget.org again ([#29](https://github.com/NCodeGroup/Base64Url/issues/29)).
 
+### Fixed
+
+- The CI workflow's build job packs the library again, so publishing a GitHub release uploads the package and its symbol package to the release and pushes them to nuget.org ([#41](https://github.com/NCodeGroup/Base64Url/issues/41)).
+
 [Unreleased]: https://github.com/NCodeGroup/Base64Url/compare/v2.0.1...HEAD
