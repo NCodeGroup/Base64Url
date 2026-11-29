@@ -40,6 +40,11 @@ jobs:
         run: dotnet build --no-restore --configuration ${BUILD_CONFIGURATION} -p:PublicRelease=${PUBLIC_RELEASE}
         env:
           PUBLIC_RELEASE: ${{ github.event_name == 'release' }}
+      # Packs into bin/<configuration>, where the publish job finds the packages.
+      - name: Pack
+        run: dotnet pack --no-build --configuration ${BUILD_CONFIGURATION} -p:PublicRelease=${PUBLIC_RELEASE}
+        env:
+          PUBLIC_RELEASE: ${{ github.event_name == 'release' }}
       - name: Upload artifacts
         uses: actions/upload-artifact@v7
         with:
