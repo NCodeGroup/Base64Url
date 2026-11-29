@@ -47,8 +47,8 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-nuget-
       # The SDK and every target framework are LTS releases Microsoft supports (ADR-0155). A project that can't
-      # migrate yet adds -WarnOnly until it has. Here net8.0 reached its end of support on 2026-11-10, and #37 decides its
-      # removal, a breaking change.
+      # migrate yet adds -WarnOnly until it has. Here net8.0 reached its end of support on 2026-11-10, and issue #37
+      # decides its removal, a breaking change.
       - name: Check .NET support
         run: ./build/Test-DotnetSupport.ps1 -WarnOnly
       - name: Check the decision index
