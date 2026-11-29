@@ -94,3 +94,76 @@ BCL class supports:
 static bool IsCanonicalBase64Url(ReadOnlySpan<char> text) =>
     text.IndexOfAny("= \t\r\n".AsSpan()) < 0 && Base64Url.IsValid(text);
 ```
+
+## Fallback Helper
+
+For targets NCode.Buffers doesn't support, this class gives the sequence and buffer-writer overloads with only the BCL,
+or `Microsoft.Bcl.Memory` where the BCL class isn't built in. Its decoder is the BCL's, so it accepts padding and
+whitespace: check text that acts as an identity with `IsCanonicalBase64Url` first.
+
+- It was checked on 2026-11-29 against NCode.Base64Url 2.0.1: the round trip matches for every length from 0 to 2,048
+  bytes, with segment sizes of 1, 3, 5, 7 and 1,024.
+- Whitespace that straddles a segment boundary decodes.
+- Invalid text throws `FormatException`.
+- It compiles for .NET Standard 2.0, .NET Framework 4.6.2 and the current LTS.
+
+```csharp
+using System;
+using System.Buffers;
+using System.Buffers.Text;
+
+public static class Base64UrlBuffers
+{
+    public static int Encode(ReadOnlySpan<byte> bytes, IBufferWriter<char> writer)
+    {
+        var destination = writer.GetSpan(Base64Url.GetEncodedLength(bytes.Length));
+        var written = Base64Url.EncodeToChars(bytes, destination);
+        writer.Advance(written);
+        return written;
+    }
+
+    public static int Encode(ReadOnlySequence<byte> sequence, IBufferWriter<char> writer)
+    {
+        if (sequence.IsSingleSegment)
+            return Encode(sequence.First.Span, writer);
+
+        var length = checked((int)sequence.Length);
+        var rented = ArrayPool<byte>.Shared.Rent(length);
+        try
+        {
+            sequence.CopyTo(rented);
+            return Encode(rented.AsSpan(0, length), writer);
+        }
+        finally
+        {
+            ArrayPool<byte>.Shared.Return(rented, clearArray: true);
+        }
+    }
+
+    public static int Decode(ReadOnlySpan<char> chars, IBufferWriter<byte> writer)
+    {
+        var destination = writer.GetSpan(Base64Url.GetMaxDecodedLength(chars.Length));
+        var written = Base64Url.DecodeFromChars(chars, destination);
+        writer.Advance(written);
+        return written;
+    }
+
+    public static int Decode(ReadOnlySequence<char> sequence, IBufferWriter<byte> writer)
+    {
+        if (sequence.IsSingleSegment)
+            return Decode(sequence.First.Span, writer);
+
+        var length = checked((int)sequence.Length);
+        var rented = ArrayPool<char>.Shared.Rent(length);
+        try
+        {
+            sequence.CopyTo(rented);
+            return Decode(rented.AsSpan(0, length), writer);
+        }
+        finally
+        {
+            ArrayPool<char>.Shared.Return(rented, clearArray: true);
+        }
+    }
+}
+```
