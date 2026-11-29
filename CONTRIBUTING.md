@@ -67,6 +67,6 @@ Most changes here are planned and executed with coding agents: a frontier model 
 
 ## Maintainers and Scope
 
-NCode Group maintains NCode.Base64Url: they review pull requests, merge them and publish releases. NCode.Base64Url covers what [README.md](README.md) describes; a change outside that starts as an issue, where the maintainers say whether it fits.
+NCode Group maintains NCode.Base64Url, which is retired ([ADR-1000](docs/decisions/1000-ncode-base64url-is-retired-in-favor-of-the-bcls-base64url.md)): it gets no further release, and nothing is added to what [README.md](README.md) describes, as [ROADMAP.md](ROADMAP.md) says.
 
 By contributing, you agree that your contribution is licensed under the project's license, [Apache-2.0](LICENSE.txt).
