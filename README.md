@@ -1,7 +1,25 @@
-[![ci](https://github.com/NCodeGroup/Base64Url/actions/workflows/main.yml/badge.svg)](https://github.com/NCodeGroup/Base64Url/actions)
-[![Nuget](https://img.shields.io/nuget/v/NCode.Base64Url.svg)](https://www.nuget.org/packages/NCode.Base64Url/)
+<!-- template:readme-header -->
+<p align="center">
+  <img src="NCodeGroup.png" alt="NCode Group" width="96" height="96">
+</p>
 
-# NCode.Base64Url
+<h1 align="center">NCode.Base64Url</h1>
+
+<p align="center">
+  A high-performance .NET library for encoding and decoding base64url data as defined in RFC 4648 Section 5.
+</p>
+
+<p align="center">
+  <a href="https://www.nuget.org/packages/NCode.Base64Url/"><img alt="NuGet version" src="https://img.shields.io/nuget/v/NCode.Base64Url?logo=nuget"></a>
+  <a href="https://www.nuget.org/packages/NCode.Base64Url/"><img alt="NuGet downloads" src="https://img.shields.io/nuget/dt/NCode.Base64Url?logo=nuget"></a>
+  <a href="https://github.com/NCodeGroup/Base64Url/actions/workflows/ci.yml?query=branch%3Amain"><img alt="CI" src="https://github.com/NCodeGroup/Base64Url/actions/workflows/ci.yml/badge.svg?branch=main"></a>
+  <a href="https://www.nuget.org/packages/NCode.Base64Url#supportedframeworks-body-tab"><img alt="Target framework" src="https://img.shields.io/badge/dynamic/xml?url=https%3A%2F%2Fraw.githubusercontent.com%2FNCodeGroup%2FBase64Url%2Fmain%2FNCode.Base64Url%2FNCode.Base64Url.csproj&query=%2F%2FTargetFramework%20%7C%20%2F%2FTargetFrameworks&label=target&logo=dotnet&color=512BD4"></a>
+  <a href="LICENSE.txt"><img alt="License" src="https://img.shields.io/github/license/NCodeGroup/Base64Url"></a>
+  <a href="https://scorecard.dev/viewer/?uri=github.com/NCodeGroup/Base64Url"><img alt="OpenSSF Scorecard" src="https://api.scorecard.dev/projects/github.com/NCodeGroup/Base64Url/badge"></a>
+</p>
+<!-- /template:readme-header -->
+
+Issues and discussion are welcome, and code is by invitation while the design settles, as [CONTRIBUTING.md](CONTRIBUTING.md) says.
 
 A high-performance .NET library for encoding and decoding **base64url** data as defined in [RFC 4648 Section 5](https://datatracker.ietf.org/doc/html/rfc4648#section-5). Built with modern memory-efficient APIs including [Span\<T\>](https://learn.microsoft.com/en-us/dotnet/standard/memory-and-spans/), [ReadOnlySequence\<T\>](https://learn.microsoft.com/en-us/dotnet/api/system.buffers.readonlysequence-1), and [IBufferWriter\<T\>](https://learn.microsoft.com/en-us/dotnet/standard/io/buffers).
 
@@ -16,11 +34,13 @@ A high-performance .NET library for encoding and decoding **base64url** data as 
 
 ## Installation
 
+Add the package to a project:
+
 ```shell
 dotnet add package NCode.Base64Url
 ```
 
-## Quick Start
+## Quick start
 
 ```csharp
 using NCode.Encoders;
@@ -33,7 +53,7 @@ string encoded = Base64Url.Encode(data);         // Returns "SGVsbG8"
 byte[] decoded = Base64Url.Decode("SGVsbG8");    // Returns original bytes
 ```
 
-## API Summary
+## Usage
 
 ### Encoding Methods
 
@@ -57,8 +77,6 @@ byte[] decoded = Base64Url.Decode("SGVsbG8");    // Returns original bytes
 | `Decode(ReadOnlySequence<char>, IBufferWriter<byte>)` | Decodes a character sequence directly to a buffer writer |
 | `TryDecode(ReadOnlySpan<char>, Span<byte>, out int)` | Attempts to decode a base64url string to a provided byte buffer |
 | `TryDecode(ReadOnlySequence<char>, Span<byte>, out int)` | Attempts to decode a character sequence to a provided byte buffer |
-
-## Advanced Usage
 
 ### Zero-Allocation Encoding
 
@@ -109,14 +127,18 @@ int charsWritten = Base64Url.Encode(data, writer);
 | v2.0.0 | Target .NET 8.0+ only |
 | v2.0.1 | Updates to xmldoc and readme |
 
+## Project
+
+- [Issues](https://github.com/NCodeGroup/Base64Url/issues): report a bug or ask for a feature.
+- [CONTRIBUTING.md](CONTRIBUTING.md): how to set up, build, test and propose a change.
+- [SECURITY.md](SECURITY.md): how to report a vulnerability privately.
+- [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), [GOVERNANCE.md](GOVERNANCE.md) and [ROADMAP.md](ROADMAP.md): how we work together, who decides, and where the project is going.
+- [docs/architecture.md](docs/architecture.md) and [docs/assurance-case.md](docs/assurance-case.md): how the project is built, and why it meets its security requirements.
+- [docs/decisions/](docs/decisions/README.md): the decisions behind the design, the project's and the template's.
+- [docs/replies.md](docs/replies.md): the replies the maintainers post to people outside the project.
+- [CHANGELOG.md](CHANGELOG.md): what changed in each release, in the Keep a Changelog format.
+- [LICENSE.txt](LICENSE.txt): the license.
+
 ## License
 
 Licensed under the [Apache License, Version 2.0](LICENSE.txt).
-
-## Project
-
-- [CONTRIBUTING.md](CONTRIBUTING.md): how to set up, build, test and propose a change.
-- [SECURITY.md](SECURITY.md): how to report a vulnerability privately.
-- [docs/decisions/](docs/decisions/README.md): the decisions behind the design, the project's and the template's.
-- [CHANGELOG.md](CHANGELOG.md): what changed in each release, in the Keep a Changelog format.
-- [LICENSE.txt](LICENSE.txt): the license.
