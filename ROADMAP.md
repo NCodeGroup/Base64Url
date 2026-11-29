@@ -1,28 +1,23 @@
 # Roadmap
 
-What NCode.Base64Url intends to do over the next year. Open issues hold the detail and the current state; this page
-is the direction. It is reviewed at least once a year and when a release changes it.
-
-[//]: # "Maintainers: replace the prompts with the project's own plans, and review this page at least once a year."
+NCode.Base64Url is retired
+([ADR-1000](docs/decisions/1000-ncode-base64url-is-retired-in-favor-of-the-bcls-base64url.md)), and no further
+development is planned. [docs/migration.md](docs/migration.md) says how to move to `System.Buffers.Text.Base64Url` and
+NCode.Buffers.
 
 ## Scope
 
-NCode.Base64Url covers what [README.md](README.md) describes. A feature outside that starts as an issue, where the
-maintainers say whether it fits.
+NCode.Base64Url covers what [README.md](README.md) describes, as the published 2.0.1 package ships it, and nothing is
+added to it.
 
 ## Next Twelve Months
 
-[//]: # "Maintainers: list what the project plans to do in the next twelve months, one bullet each, linking its epic rather than listing its stories."
-
-- **Supply chain.** Keep external inputs pinned and current
-  ([ADR-0008](docs/decisions/project-template/0008-external-inputs-are-pinned-and-kept-current.md)),
-  and raise the OpenSSF Scorecard score where the repository controls it
-  ([ADR-0020](docs/decisions/project-template/0020-github-projects-are-scored-by-openssf-scorecard.md)).
-- **OpenSSF Best Practices.** Reach the silver level, which needs a second owner for continuity
-  ([GOVERNANCE.md](GOVERNANCE.md#continuity), [docs/best-practices-badge.md](docs/best-practices-badge.md)).
+- No further development, release or fix is planned.
 
 ## Not Planned
 
-[//]: # "Maintainers: list what the project rules out, and why."
-
-- Nothing is ruled out yet.
+- New features, fixes and releases, including a fix to the XML documentation's claim that the decoder accepts padding
+  ([#39](https://github.com/NCodeGroup/Base64Url/issues/39)), since `System.Buffers.Text.Base64Url` replaces the
+  library.
+- A wrapper over `System.Buffers.Text.Base64Url`, which would change how the decoder treats non-canonical text and add
+  nothing over calling it directly.

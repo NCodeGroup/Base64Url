@@ -2,9 +2,9 @@
 
 ## Report a Vulnerability
 
-Report a vulnerability in NCode.Base64Url privately. Never put it in a public issue, pull request or discussion: that tells attackers about it before a fix exists.
+Report a vulnerability in NCode.Base64Url privately. Never put it in a public issue, pull request or discussion: that tells attackers about it before users know how to avoid it.
 
-On the repository's **Security** tab, choose **Report a vulnerability**. The report reaches the maintainers only, and the fix is discussed in a private security advisory until it is released. If the tab has no such button, open an issue that asks for a private contact, and leave out every detail of the vulnerability.
+On the repository's **Security** tab, choose **Report a vulnerability**. The report reaches the maintainers only, and it is discussed in a private security advisory until the advisory is published. If the tab has no such button, as an archived repository may not, choose **Report a vulnerability** on the [Security tab of NCodeGroup/Buffers](https://github.com/NCodeGroup/Buffers/security) instead, which the same maintainers watch, and name NCode.Base64Url in the report.
 
 [//]: # "Maintainers: the button appears once private vulnerability reporting is turned on in the repository's security settings."
 
@@ -18,22 +18,21 @@ Include:
 ## What to Expect
 
 - An acknowledgement of the report within 14 days, then whether it is confirmed.
-- A fix developed in private and released as soon as it is ready, with an entry under `### Security` in the changelog.
-- Disclosure coordinated with you: the security advisory is published once the fix is released. Keep the details private until then.
+- No fix: no version gets fixes, as Supported Versions says. A confirmed vulnerability is described in a security advisory, with how to avoid it, usually by migrating.
+- Disclosure coordinated with you: the security advisory is published once it says how to avoid the vulnerability. Keep the details private until then.
 - Credit for the report in the advisory, unless you'd rather not be named.
 
 ## Supported Versions
 
-Fixes ship as a patch of the latest minor version of the current major version. Before 1.0.0, only the latest release gets fixes.
+No version gets fixes: NCode.Base64Url is retired ([ADR-1000](docs/decisions/1000-ncode-base64url-is-retired-in-favor-of-the-bcls-base64url.md)), and no further release is planned. Migrate to `System.Buffers.Text.Base64Url`, as [docs/migration.md](docs/migration.md) says.
 
 | Version | Fixes |
 | --- | --- |
-| The latest minor of the current major, such as 2.3.x while 2.3 is the newest minor | Yes |
-| Every older version | No |
+| Every version | No |
 
 ## Verify a Package
 
-Once the one-time setup in `.github/workflows/publish.yml` is done (the `nuget` environment, the trusted publishing policy and `NUGET_USER`), the packages are built in CI from a tagged commit of this repository, deterministically and with Source Link. They reach nuget.org only through `.github/workflows/publish.yml`, which publishes them from a published GitHub release through nuget.org trusted publishing: no long-lived API key exists, and each package's version is its release's tag.
+No further package is published: NCode.Base64Url is retired ([ADR-1000](docs/decisions/1000-ncode-base64url-is-retired-in-favor-of-the-bcls-base64url.md)). Each version on nuget.org, 0.0.2 through 2.0.1, was built with Source Link from its GitHub release's tagged commit of this repository: its `.nuspec` names that commit, and its version is its release's tag.
 
 - Each package's PDB maps every source file to its commit in this repository, and its symbol package (`.snupkg`) is on the nuget.org symbol server. With Source Link and the nuget.org symbol server turned on in your debugger, you step into the exact source a package was built from. NuGet Package Explorer shows whether a package's Source Link and deterministic build are valid.
 - nuget.org signs every package it accepts: `dotnet nuget verify --all <package>.nupkg` checks that signature.
@@ -42,4 +41,4 @@ Once the one-time setup in `.github/workflows/publish.yml` is done (the `nuget` 
 
 In scope: the code, build and CI configuration in this repository and the packages built from it, including a vulnerability that comes from how NCode.Base64Url uses a dependency.
 
-Out of scope: a vulnerability in a dependency itself. Report it to that project. Once it publishes a fix, an issue or pull request here that moves to the fixed version is welcome, though Dependabot usually proposes it first.
+Out of scope: a vulnerability in a dependency itself. Report it to that project. Once it publishes a fix, reference the fixed version from your own project: no release of NCode.Base64Url will move to it.

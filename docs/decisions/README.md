@@ -65,3 +65,4 @@ records are indexed in [project-template/](project-template/README.md).
 
 | ADR | Decision | Status |
 | --- | --- | --- |
+| [ADR-1000](1000-ncode-base64url-is-retired-in-favor-of-the-bcls-base64url.md) | NCode.Base64Url is retired in favor of the BCL's Base64Url | Accepted |

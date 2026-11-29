@@ -22,6 +22,8 @@ offers. Every document in `docs/` has a line here.
   span the project defines, which dashboards and alerts are built against.
 - [api-compatibility.md](api-compatibility.md): how the public API of the published packages evolves and is checked, and
   how the package validation baseline is kept.
+- [migration.md](migration.md): how to move from NCode.Base64Url, which is retired, to `System.Buffers.Text.Base64Url`
+  and NCode.Buffers, method by method.
 
 ## Rules
 

@@ -19,14 +19,17 @@
 </p>
 <!-- /template:readme-header -->
 
-Issues and discussion are welcome, and code is by invitation while the design settles, as [CONTRIBUTING.md](CONTRIBUTING.md) says.
+> [!WARNING]
+> NCode.Base64Url is deprecated. Use `System.Buffers.Text.Base64Url`, built into the current LTS and provided by the `Microsoft.Bcl.Memory` package on older frameworks, and NCode.Buffers for `ReadOnlySequence<T>` and `IBufferWriter<T>`. The [migration guide](docs/migration.md) maps every method. Every published version stays on nuget.org and works as it does, but no version gets fixes.
+
+NCode.Base64Url is retired, and its repository is archived: it takes no issues, pull requests or discussion ([ADR-1000](docs/decisions/1000-ncode-base64url-is-retired-in-favor-of-the-bcls-base64url.md)).
 
 A high-performance .NET library for encoding and decoding **base64url** data as defined in [RFC 4648 Section 5](https://datatracker.ietf.org/doc/html/rfc4648#section-5). Built with modern memory-efficient APIs including [Span\<T\>](https://learn.microsoft.com/en-us/dotnet/standard/memory-and-spans/), [ReadOnlySequence\<T\>](https://learn.microsoft.com/en-us/dotnet/api/system.buffers.readonlysequence-1), and [IBufferWriter\<T\>](https://learn.microsoft.com/en-us/dotnet/standard/io/buffers).
 
 ## Features
 
 - **URL-Safe Encoding** — Uses `-` and `_` instead of `+` and `/`, making encoded data safe for URLs, filenames, and identifiers
-- **No Padding** — Omits trailing `=` padding characters (decoder accepts both padded and unpadded input)
+- **No Padding** — Omits trailing `=` padding characters; the decoder rejects `=` padding and whitespace ([#39](https://github.com/NCodeGroup/Base64Url/issues/39))
 - **Zero-Allocation Options** — `TryEncode`/`TryDecode` methods write directly to caller-provided buffers
 - **Streaming Support** — Full support for `ReadOnlySequence<T>` for processing fragmented/pipelined data
 - **Buffer Writer Integration** — Direct output to `IBufferWriter<T>` for high-throughput scenarios
@@ -129,11 +132,12 @@ int charsWritten = Base64Url.Encode(data, writer);
 
 ## Project
 
-- [Issues](https://github.com/NCodeGroup/Base64Url/issues): report a bug or ask for a feature.
-- [CONTRIBUTING.md](CONTRIBUTING.md): how to set up, build, test and propose a change.
+- [Issues](https://github.com/NCodeGroup/Base64Url/issues): past reports; the archived repository takes no new ones.
+- [CONTRIBUTING.md](CONTRIBUTING.md): how to set up, build and test the code.
 - [SECURITY.md](SECURITY.md): how to report a vulnerability privately.
 - [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), [GOVERNANCE.md](GOVERNANCE.md) and [ROADMAP.md](ROADMAP.md): how we work together, who decides, and where the project is going.
 - [docs/architecture.md](docs/architecture.md) and [docs/assurance-case.md](docs/assurance-case.md): how the project is built, and why it meets its security requirements.
+- [docs/migration.md](docs/migration.md): how to move to `System.Buffers.Text.Base64Url` and NCode.Buffers.
 - [docs/decisions/](docs/decisions/README.md): the decisions behind the design, the project's and the template's.
 - [docs/replies.md](docs/replies.md): the replies the maintainers post to people outside the project.
 - [CHANGELOG.md](CHANGELOG.md): what changed in each release, in the Keep a Changelog format.

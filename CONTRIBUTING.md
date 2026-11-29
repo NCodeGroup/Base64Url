@@ -1,6 +1,6 @@
 # Contributing to NCode.Base64Url
 
-Issues and discussion are welcome, and code is by invitation while the design settles: we don't assign issues, and a pull request from outside the maintainers is merged only when a maintainer asked for it. [README.md](README.md) explains the project, and [AGENTS.md](AGENTS.md) holds the rules every change follows, for people and coding agents alike. Report a vulnerability privately instead, as [SECURITY.md](SECURITY.md) says. Everyone taking part follows the [Code of Conduct](CODE_OF_CONDUCT.md); [GOVERNANCE.md](GOVERNANCE.md) says who decides what, and [ROADMAP.md](ROADMAP.md) where the project is going. When the maintainers decline an issue, close a pull request or answer a request to be assigned an issue, they post the reply [docs/replies.md](docs/replies.md) holds for it. This file, [SECURITY.md](SECURITY.md), the Code of Conduct and [GOVERNANCE.md](GOVERNANCE.md) take precedence over the defaults in the `.github` repository of the organization that owns this one, which cover the organization's repositories that have none of their own.
+NCode.Base64Url is retired, and its repository is archived: it takes no issues, pull requests or discussion ([ADR-1000](docs/decisions/1000-ncode-base64url-is-retired-in-favor-of-the-bcls-base64url.md)), and the [migration guide](docs/migration.md) names its replacements. [README.md](README.md) explains the project, and [AGENTS.md](AGENTS.md) holds the rules every change follows, for people and coding agents alike. Report a vulnerability privately instead, as [SECURITY.md](SECURITY.md) says. Everyone taking part follows the [Code of Conduct](CODE_OF_CONDUCT.md); [GOVERNANCE.md](GOVERNANCE.md) says who decides what, and [ROADMAP.md](ROADMAP.md) where the project is going. When the maintainers decline an issue, close a pull request or answer a request to be assigned an issue, they post the reply [docs/replies.md](docs/replies.md) holds for it. This file, [SECURITY.md](SECURITY.md), the Code of Conduct and [GOVERNANCE.md](GOVERNANCE.md) take precedence over the defaults in the `.github` repository of the organization that owns this one, which cover the organization's repositories that have none of their own.
 
 ## Prerequisites
 
@@ -67,6 +67,6 @@ Most changes here are planned and executed with coding agents: a frontier model 
 
 ## Maintainers and Scope
 
-NCode Group maintains NCode.Base64Url: they review pull requests, merge them and publish releases. NCode.Base64Url covers what [README.md](README.md) describes; a change outside that starts as an issue, where the maintainers say whether it fits.
+NCode Group maintains NCode.Base64Url, which is retired ([ADR-1000](docs/decisions/1000-ncode-base64url-is-retired-in-favor-of-the-bcls-base64url.md)): it gets no further release, and nothing is added to what [README.md](README.md) describes, as [ROADMAP.md](ROADMAP.md) says.
 
 By contributing, you agree that your contribution is licensed under the project's license, [Apache-2.0](LICENSE.txt).
