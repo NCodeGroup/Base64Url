@@ -133,7 +133,7 @@ int charsWritten = Base64Url.Encode(data, writer);
 ## Project
 
 - [Issues](https://github.com/NCodeGroup/Base64Url/issues): past reports; the archived repository takes no new ones.
-- [CONTRIBUTING.md](CONTRIBUTING.md): how to set up, build, test and propose a change.
+- [CONTRIBUTING.md](CONTRIBUTING.md): how to set up, build and test the code.
 - [SECURITY.md](SECURITY.md): how to report a vulnerability privately.
 - [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), [GOVERNANCE.md](GOVERNANCE.md) and [ROADMAP.md](ROADMAP.md): how we work together, who decides, and where the project is going.
 - [docs/architecture.md](docs/architecture.md) and [docs/assurance-case.md](docs/assurance-case.md): how the project is built, and why it meets its security requirements.
