@@ -32,7 +32,7 @@ No version gets fixes: NCode.Base64Url is retired ([ADR-1000](docs/decisions/100
 
 ## Verify a Package
 
-Once the one-time setup in `.github/workflows/publish.yml` is done (the `nuget` environment, the trusted publishing policy and `NUGET_USER`), the packages are built in CI from a tagged commit of this repository, deterministically and with Source Link. They reach nuget.org only through `.github/workflows/publish.yml`, which publishes them from a published GitHub release through nuget.org trusted publishing: no long-lived API key exists, and each package's version is its release's tag.
+No further package is published: NCode.Base64Url is retired ([ADR-1000](docs/decisions/1000-ncode-base64url-is-retired-in-favor-of-the-bcls-base64url.md)). Each version on nuget.org, 0.0.2 through 2.0.1, was built with Source Link from its GitHub release's tagged commit of this repository: its `.nuspec` names that commit, and its version is its release's tag.
 
 - Each package's PDB maps every source file to its commit in this repository, and its symbol package (`.snupkg`) is on the nuget.org symbol server. With Source Link and the nuget.org symbol server turned on in your debugger, you step into the exact source a package was built from. NuGet Package Explorer shows whether a package's Source Link and deterministic build are valid.
 - nuget.org signs every package it accepts: `dotnet nuget verify --all <package>.nupkg` checks that signature.
