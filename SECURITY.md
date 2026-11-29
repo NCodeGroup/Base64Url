@@ -2,9 +2,9 @@
 
 ## Report a Vulnerability
 
-Report a vulnerability in NCode.Base64Url privately. Never put it in a public issue, pull request or discussion: that tells attackers about it before a fix exists.
+Report a vulnerability in NCode.Base64Url privately. Never put it in a public issue, pull request or discussion: that tells attackers about it before users know how to avoid it.
 
-On the repository's **Security** tab, choose **Report a vulnerability**. The report reaches the maintainers only, and the fix is discussed in a private security advisory until it is released. If the tab has no such button, open an issue that asks for a private contact, and leave out every detail of the vulnerability.
+On the repository's **Security** tab, choose **Report a vulnerability**. The report reaches the maintainers only, and it is discussed in a private security advisory until the advisory is published. If the tab has no such button, open an issue that asks for a private contact, and leave out every detail of the vulnerability.
 
 [//]: # "Maintainers: the button appears once private vulnerability reporting is turned on in the repository's security settings."
 
@@ -41,4 +41,4 @@ Once the one-time setup in `.github/workflows/publish.yml` is done (the `nuget` 
 
 In scope: the code, build and CI configuration in this repository and the packages built from it, including a vulnerability that comes from how NCode.Base64Url uses a dependency.
 
-Out of scope: a vulnerability in a dependency itself. Report it to that project. Once it publishes a fix, an issue or pull request here that moves to the fixed version is welcome, though Dependabot usually proposes it first.
+Out of scope: a vulnerability in a dependency itself. Report it to that project. Once it publishes a fix, reference the fixed version from your own project: no release of NCode.Base64Url will move to it.
