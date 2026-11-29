@@ -27,3 +27,37 @@ replacement, `System.Buffers.Text.Base64Url`, is maintained by the .NET team and
    compiler flags each call to change.
 3. Change each call as [API Mapping](#api-mapping) says.
 4. Check the [behavior differences](#behavior-differences) against the text your code decodes.
+
+## API Mapping
+
+In this table, `Base64Url` is `System.Buffers.Text.Base64Url`, and `BinaryTextEncoding` and `BinaryTextFormat` are
+NCode.Buffers'.
+
+| NCode.Base64Url | Replacement |
+| --- | --- |
+| `Encode(ReadOnlySpan<byte>)` | `Base64Url.EncodeToString(bytes)` |
+| `Encode(ReadOnlySequence<byte>)` | `using var lease = sequence.GetSpanLease(isSensitive);` then `Base64Url.EncodeToString(lease.Span)` |
+| `Encode(ReadOnlySpan<byte>, IBufferWriter<char>)` | `BinaryTextEncoding.WriteEncoded(bytes, BinaryTextFormat.Base64Url, writer)` |
+| `Encode(ReadOnlySequence<byte>, IBufferWriter<char>)` | `BinaryTextEncoding.WriteEncoded(sequence, BinaryTextFormat.Base64Url, isSensitive, writer)` |
+| `TryEncode(ReadOnlySpan<byte>, Span<char>, out int)` | `Base64Url.TryEncodeToChars(bytes, chars, out written)` |
+| `TryEncode(ReadOnlySequence<byte>, Span<char>, out int)` | a lease, as above, then `Base64Url.TryEncodeToChars` |
+| `GetCharCountForEncode(int)` | `Base64Url.GetEncodedLength(int)`, which gives the same values |
+| `Decode(ReadOnlySpan<char>)` | `Base64Url.DecodeFromChars(text)`, or `BinaryTextEncoding.RentDecoded(text, BinaryTextFormat.Base64UrlStrict, isSensitive, out bytes)` for secrets |
+| `Decode(ReadOnlySpan<char>, IBufferWriter<byte>)` | `BinaryTextEncoding.WriteDecoded(text, BinaryTextFormat.Base64UrlStrict, writer)` |
+| `Decode(ReadOnlySequence<char>, IBufferWriter<byte>)` | `BinaryTextEncoding.WriteDecoded(sequence, BinaryTextFormat.Base64UrlStrict, isSensitive, writer)` |
+| `TryDecode(ReadOnlySpan<char>, Span<byte>, out int)` | `Base64Url.TryDecodeFromChars(text, bytes, out written)` |
+| `TryDecode(ReadOnlySequence<char>, Span<byte>, out int)` | a lease, as above, then `Base64Url.TryDecodeFromChars` |
+| `GetByteCountForDecode(int)` | `Base64Url.GetMaxDecodedLength(int)` |
+
+- `GetMaxDecodedLength` returns an upper bound, and doesn't throw for a length that leaves one character over, as
+  `GetByteCountForDecode` does: use the written count each decode method reports.
+- Both libraries return `false` from `Try…` when the destination is too small, and throw `FormatException` on invalid
+  text.
+- `GetSpanLease` (NCode.Buffers' `SequenceExtensions`) returns a `RefSpanLease<T>` to dispose: a single-segment
+  sequence is used in place, and a longer one is copied into a rented buffer.
+- `RentDecoded` returns an `IMemoryOwner<byte>` to dispose, such as
+  `using var owner = BinaryTextEncoding.RentDecoded(...)`.
+- `isSensitive: true` clears each buffer NCode.Buffers rents when it is returned; pass it for keys, tokens and other
+  secrets.
+- Decoding uses `BinaryTextFormat.Base64UrlStrict` because, like NCode.Base64Url, it rejects `=` padding and whitespace;
+  `BinaryTextFormat.Base64Url` accepts both, as the BCL does.
