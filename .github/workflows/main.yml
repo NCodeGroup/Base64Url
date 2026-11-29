@@ -22,6 +22,9 @@ env:
 jobs:
   build:
     runs-on: ubuntu-latest
+    # Build and Pack must agree on PublicRelease, so the job sets it once.
+    env:
+      PUBLIC_RELEASE: ${{ github.event_name == 'release' }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -38,8 +41,9 @@ jobs:
       # drops the -g<commit> suffix on a release's tagged commit (the template's ADR-0138).
       - name: Build
         run: dotnet build --no-restore --configuration ${BUILD_CONFIGURATION} -p:PublicRelease=${PUBLIC_RELEASE}
-        env:
-          PUBLIC_RELEASE: ${{ github.event_name == 'release' }}
+      # Packs into bin/<configuration>, where the publish job finds the packages.
+      - name: Pack
+        run: dotnet pack --no-build --configuration ${BUILD_CONFIGURATION} -p:PublicRelease=${PUBLIC_RELEASE}
       - name: Upload artifacts
         uses: actions/upload-artifact@v7
         with:
