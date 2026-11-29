@@ -10,6 +10,9 @@ three levels to the answer to expect and its evidence, and holds the prompt that
 
 ## The Badge
 
+Until the project is registered, `PROJECT_ID` below is a placeholder for its number: don't copy the badge into
+README.md before then.
+
 ```html
 <a href="https://www.bestpractices.dev/projects/PROJECT_ID"><img alt="OpenSSF Best Practices"
   src="https://www.bestpractices.dev/projects/PROJECT_ID/badge"></a>
